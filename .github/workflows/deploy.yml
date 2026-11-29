@@ -1,4 +1,5 @@
 name: Build and deploy DIGO website
+# Manual redeploy trigger enabled; source archive updates are deployed from main.
 
 on:
   push:
