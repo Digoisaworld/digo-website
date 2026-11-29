@@ -1,11 +1,10 @@
 name: Build and deploy DIGO website
-# Manual redeploy trigger enabled; source archive updates are deployed from main.
-
+# Deploy the updated source archive; keep the older archive for rollback.
 on:
   push:
     branches: [main]
     paths:
-      - 'digo-site-source.zip'
+      - 'digo-website-updated-source.zip'
       - 'wallet-patch/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
@@ -26,29 +25,31 @@ jobs:
       - name: Checkout source archive
         uses: actions/checkout@v4
 
-      - name: Extract website source
+      - name: Extract updated website source
         run: |
           mkdir -p extracted
-          unzip -q digo-site-source.zip -d extracted
+          unzip -q digo-website-updated-source.zip -d extracted
           PACKAGE_JSON="$(find extracted -name package.json -not -path '*/node_modules/*' -print -quit)"
           if [ -z "$PACKAGE_JSON" ]; then
-            echo "::error::No package.json found in digo-site-source.zip"
+            echo "::error::No package.json found in digo-website-updated-source.zip"
             exit 1
           fi
           PROJECT_DIR="$(dirname "$PACKAGE_JSON")"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Using project directory: $PROJECT_DIR"
 
       - name: Apply wallet and live swap integration patches
         run: |
+          test -d "$PROJECT_DIR/src/components" || { echo "::error::Expected src/components directory missing"; exit 1; }
+          test -f "$PROJECT_DIR/src/styles/index.css" || { echo "::error::Expected src/styles/index.css missing"; exit 1; }
           cp wallet-patch/WalletButton.tsx "$PROJECT_DIR/src/components/WalletButton.tsx"
           cp wallet-patch/SwapPanel.tsx "$PROJECT_DIR/src/components/SwapPanel.tsx"
           cat wallet-patch/wallet-button.css >> "$PROJECT_DIR/src/styles/index.css"
           cat wallet-patch/swap-panel.css >> "$PROJECT_DIR/src/styles/index.css"
-          echo "Applied Phantom handoff and Jupiter Swap API integration."
+          echo "Applied Phantom and Jupiter integration patches."
 
       - name: Package patched source for inspection
-        run: |
-          tar -czf digo-source-inspection.tar.gz -C "$PROJECT_DIR" .
+        run: tar -czf digo-source-inspection.tar.gz -C "$PROJECT_DIR" .
       - name: Upload source inspection artifact
         uses: actions/upload-artifact@v4
         with:
