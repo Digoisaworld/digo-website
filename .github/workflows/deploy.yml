@@ -48,6 +48,11 @@ jobs:
           cat wallet-patch/swap-panel.css >> "$PROJECT_DIR/src/styles/index.css"
           echo "Applied Phantom and Jupiter integration patches."
 
+      - name: Add DIGO vision section and generate whitepaper
+        run: |
+          python3 -m pip install --quiet reportlab
+          python3 wallet-patch/vision-whitepaper.py
+
       - name: Package patched source for inspection
         run: tar -czf digo-source-inspection.tar.gz -C "$PROJECT_DIR" .
       - name: Upload source inspection artifact
