@@ -8,11 +8,16 @@ from xml.sax.saxutils import escape
 
 app = Path(__import__('os').environ['PROJECT_DIR']) / 'src/App.tsx'
 s = app.read_text()
-needle = '<div className="timeline-panel">'
-insert = """<div className="supply-commitment"><span className="eyebrow">Community commitment · supply & trust</span><h3>More than a token. A community we intend to stand beside.</h3><p>The initial supply is 100 billion DIGO. We recognise that the supply is substantial, and a token-burn programme is part of our intended long-term supply-management direction. Any burn will be verifiable on-chain and announced in advance; amounts, schedule and conditions will be published only when formally approved. We will never present a planned burn as already completed.</p><p>Every person who chooses to hold DIGO becomes part of the wider project community. We value that trust and intend to earn it through consistent work, transparent updates and useful products—not promises of profit. We are organised, ambitious and at the beginning of a much larger journey. DIGO is not intended to be only a game: we want to build technology that can help people, businesses and communities solve real problems.</p><p>We will keep learning, building and releasing new applications. We hope our future work will demonstrate the capability of the DIGO software team over time.</p></div>\n          """ + needle
-if needle not in s:
-    raise SystemExit('Could not locate roadmap timeline anchor; refusing to alter the page.')
-s = s.replace(needle, insert, 1)
+anchor_pos = s.find('timeline-panel')
+if anchor_pos >= 0:
+    insert_pos = s.rfind('<div', 0, anchor_pos)
+else:
+    disclaimer_pos = s.find('vision-disclaimer')
+    insert_pos = s.rfind('<p', 0, disclaimer_pos) if disclaimer_pos >= 0 else -1
+if insert_pos < 0:
+    raise SystemExit('Could not locate a safe insertion point inside the Vision section; refusing to alter the page.')
+insert = """<div className="supply-commitment"><span className="eyebrow">Community commitment · supply & trust</span><h3>More than a token. A community we intend to stand beside.</h3><p>The initial supply is 100 billion DIGO. We recognise that the supply is substantial, and a token-burn programme is part of our intended long-term supply-management direction. Any burn will be verifiable on-chain and announced in advance; amounts, schedule and conditions will be published only when formally approved. We will never present a planned burn as already completed.</p><p>Every person who chooses to hold DIGO becomes part of the wider project community. We value that trust and intend to earn it through consistent work, transparent updates and useful products—not promises of profit. We are organised, ambitious and at the beginning of a much larger journey. DIGO is not intended to be only a game: we want to build technology that can help people, businesses and communities solve real problems.</p><p>We will keep learning, building and releasing new applications. We hope our future work will demonstrate the capability of the DIGO software team over time.</p></div>\n          """
+s = s[:insert_pos] + insert + s[insert_pos:]
 app.write_text(s)
 
 # Add a restrained visual treatment that follows the existing palette.
