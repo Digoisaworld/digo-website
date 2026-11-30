@@ -1,65 +1,100 @@
 from pathlib import Path
+import os
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 from reportlab.lib.units import mm
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from xml.sax.saxutils import escape
 
-app = Path(__import__('os').environ['PROJECT_DIR']) / 'src/App.tsx'
-s = app.read_text()
-anchor_pos = s.find('timeline-panel')
-if anchor_pos >= 0:
-    insert_pos = s.rfind('<div', 0, anchor_pos)
-else:
-    disclaimer_pos = s.find('vision-disclaimer')
-    insert_pos = s.rfind('<p', 0, disclaimer_pos) if disclaimer_pos >= 0 else -1
-if insert_pos < 0:
-    raise SystemExit('Could not locate a safe insertion point inside the Vision section; refusing to alter the page.')
-insert = """<div className="supply-commitment"><span className="eyebrow">Community commitment · supply & trust</span><h3>More than a token. A community we intend to stand beside.</h3><p>The initial supply is 100 billion DIGO. We recognise that the supply is substantial, and a token-burn programme is part of our intended long-term supply-management direction. Any burn will be verifiable on-chain and announced in advance; amounts, schedule and conditions will be published only when formally approved. We will never present a planned burn as already completed.</p><p>Every person who chooses to hold DIGO becomes part of the wider project community. We value that trust and intend to earn it through consistent work, transparent updates and useful products—not promises of profit. We are organised, ambitious and at the beginning of a much larger journey. DIGO is not intended to be only a game: we want to build technology that can help people, businesses and communities solve real problems.</p><p>We will keep learning, building and releasing new applications. We hope our future work will demonstrate the capability of the DIGO software team over time.</p></div>\n          """
-s = s[:insert_pos] + insert + s[insert_pos:]
-app.write_text(s)
+root = Path(os.environ["PROJECT_DIR"])
+app = root / "src/App.tsx"
+s = app.read_text(encoding="utf-8")
 
-# Add a restrained visual treatment that follows the existing palette.
-css = Path(__import__('os').environ['PROJECT_DIR']) / 'src/styles/index.css'
-with css.open('a') as f:
-    f.write("""
-.supply-commitment{margin:28px 0 22px;padding:clamp(20px,3vw,32px);border:1px solid rgba(201,255,86,.28);border-radius:18px;background:linear-gradient(135deg,rgba(201,255,86,.07),rgba(255,255,255,.018));}
-.supply-commitment h3{max-width:760px;margin:12px 0;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.2;letter-spacing:-.03em}
-.supply-commitment p{max-width:900px;color:var(--muted,#a9b0a7);line-height:1.75;margin:10px 0}
-""")
+marker = '        <section className="container section" id="roadmap"'
+if 'id="vision"' not in s:
+    pos = s.find(marker)
+    if pos < 0:
+        raise SystemExit("Roadmap section marker not found; refusing to alter the page.")
+    vision = """        <section className="container section vision-section" id="vision" aria-labelledby="vision-title">
+          <div className="vision-heading"><div><SectionLabel index="05">Beyond the token</SectionLabel><h2 className="section-title" id="vision-title">Build useful things.<br /><span>Keep moving.</span></h2></div><a className="button button-outline" href="whitepaper/digo-whitepaper.pdf" target="_blank" rel="noreferrer">Read the DIGO whitepaper <ExternalLink size={15} /></a></div>
+          <p className="section-intro vision-intro">DIGO is not intended to be only a token or a game. Our long-term ambition is to build applications, intelligent systems and digital services that help people, businesses and communities solve practical problems. We want to stay in the field, keep learning, and demonstrate the capability of the DIGO software team through real products and transparent progress.</p>
+          <div className="vision-grid">
+            <article className="vision-card"><span>01 · Proposed</span><h3>DIGO Digital Asset Exchange</h3><p>A future exchange concept focused on clear market information and a safer, understandable user experience. Any launch depends on legal, security, technical and partner readiness.</p></article>
+            <article className="vision-card"><span>02 · Planned</span><h3>Anpardaz Super App</h3><p>A connected digital-services platform bringing useful tools, services and intelligent workflows into one experience.</p></article>
+            <article className="vision-card"><span>03 · In development direction</span><h3>Applied AI & intelligent agents</h3><p>AI assistants, task-oriented agents and automation that can help people and organisations learn, create and work more effectively.</p></article>
+            <article className="vision-card"><span>04 · Ongoing</span><h3>DIGO Play & community</h3><p>More game experiences, challenges and community activities, with reward rules communicated clearly before implementation.</p></article>
+            <article className="vision-card"><span>05 · Exploratory</span><h3>Developer & creator tools</h3><p>APIs, practical utilities and automation tools that help builders turn ideas into useful digital products.</p></article>
+            <article className="vision-card"><span>06 · Exploratory</span><h3>Digital solutions for real needs</h3><p>We intend to explore education technology, smart service platforms, payment experiences and tools for businesses and communities.</p></article>
+          </div>
+          <div className="vision-commitment"><span className="eyebrow">Community · transparency · long-term work</span><h3>To everyone who holds DIGO: thank you for being part of the journey.</h3><p>We respect the trust of our community and intend to stand beside it through consistent work, useful releases and honest updates. We do not promise profits or financial returns. We will distinguish what is live today from what is planned, proposed or still being researched.</p><p>The initial supply reference is 100,000,000,000 DIGO. A token-burn programme is an intended part of our long-term supply-management direction; no amount or schedule is being represented as approved or completed. Any future burn must be announced and verifiable on-chain. The mint authority has not been revoked, so the supply must not be described as permanently fixed.</p></div>
+          <div className="vision-dates"><article><strong>30 Nov 2026 – 30 May 2027</strong><span>Telegram airdrop campaign availability window. Participation, eligibility and rewards remain subject to campaign rules; availability does not guarantee a payout.</span></article><article><strong>From 30 Apr 2027</strong><span>Planned start of outreach and applications to CoinGecko, wallets and potential exchanges. Third parties make independent decisions; no listing or approval is guaranteed.</span></article><article><strong>July 2027 · target</strong><span>Target to evaluate possible conversion of eligible game points into usable DIGO tokens. Points are not tokens today; conversion is not guaranteed and depends on final published rules and eligibility.</span></article></div>
+          <p className="vision-disclaimer">Roadmap dates are targets and may change. Follow the official X account <a href="https://x.com/DigoAicoin" target="_blank" rel="noreferrer">@DigoAicoin</a> for material announcements.</p>
+        </section>
 
-# Generate the downloadable whitepaper PDF from the approved roadmap wording.
-out = Path(__import__('os').environ['PROJECT_DIR']) / 'public/whitepaper/digo-whitepaper.pdf'
+"""
+    s = s[:pos] + vision + s[pos:]
+
+# Add Vision to the primary navigation and footer without changing existing routes.
+s = s.replace("    ['Roadmap', '#roadmap'],", "    ['Vision', '#vision'],\n    ['Roadmap', '#roadmap'],", 1)
+s = s.replace('<a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>', '<a href="#vision">Vision</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>', 1)
+app.write_text(s, encoding="utf-8")
+
+css = root / "src/styles/index.css"
+css_text = css.read_text(encoding="utf-8")
+if ".vision-section{" not in css_text:
+    css_text += """
+/* DIGO vision and whitepaper section */
+.vision-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.vision-intro{max-width:900px;margin:0 0 28px;line-height:1.8}
+.vision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vision-card{padding:22px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.025);min-height:190px}
+.vision-card>span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime,#c9ff56)}
+.vision-card h3{margin:14px 0 9px;font-size:1.12rem}
+.vision-card p,.vision-commitment p,.vision-dates span{color:var(--muted,#a9b0a7);line-height:1.75;font-size:.92rem}
+.vision-commitment{margin-top:18px;padding:clamp(22px,3vw,34px);border:1px solid rgba(201,255,86,.25);border-radius:18px;background:linear-gradient(135deg,rgba(201,255,86,.07),rgba(255,255,255,.018))}
+.vision-commitment h3{font-size:clamp(1.25rem,2vw,1.8rem);margin:12px 0}
+.vision-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.vision-dates article{padding:18px;border-radius:14px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;gap:9px}
+.vision-dates strong{font-size:.95rem;color:var(--lime,#c9ff56)}
+.vision-disclaimer{margin-top:18px;color:var(--muted,#a9b0a7);font-size:.85rem}
+.vision-disclaimer a{color:var(--lime,#c9ff56)}
+@media(max-width:850px){.vision-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vision-dates{grid-template-columns:1fr}}
+@media(max-width:600px){.vision-heading{align-items:flex-start;flex-direction:column}.vision-grid{grid-template-columns:1fr}.vision-card{min-height:0}}
+"""
+    css.write_text(css_text, encoding="utf-8")
+
+# Generate the downloadable whitepaper PDF.
+out = root / "public/whitepaper/digo-whitepaper.pdf"
 out.parent.mkdir(parents=True, exist_ok=True)
-doc = SimpleDocTemplate(str(out), pagesize=A4, rightMargin=20*mm, leftMargin=20*mm, topMargin=19*mm, bottomMargin=18*mm, title='DIGO Project Whitepaper & Roadmap', author='DIGO Project')
+doc = SimpleDocTemplate(str(out), pagesize=A4, rightMargin=19*mm, leftMargin=19*mm, topMargin=18*mm, bottomMargin=17*mm, title="DIGO Project Whitepaper and Roadmap", author="DIGO Project")
 styles = getSampleStyleSheet()
-styles.add(ParagraphStyle(name='DTitle', parent=styles['Title'], fontName='Helvetica-Bold', fontSize=25, leading=30, textColor=colors.HexColor('#17231a'), spaceAfter=8))
-styles.add(ParagraphStyle(name='DSub', parent=styles['Normal'], fontSize=9, leading=14, textColor=colors.HexColor('#647064'), spaceAfter=16))
-styles.add(ParagraphStyle(name='H', parent=styles['Heading2'], fontSize=14, leading=18, textColor=colors.HexColor('#243b2b'), spaceBefore=13, spaceAfter=6))
-styles.add(ParagraphStyle(name='P', parent=styles['BodyText'], fontSize=9.2, leading=14, spaceAfter=7))
-styles.add(ParagraphStyle(name='Small', parent=styles['BodyText'], fontSize=8, leading=11, textColor=colors.HexColor('#555f56'), spaceAfter=5))
-story = [Paragraph('DIGO', styles['DTitle']), Paragraph('PROJECT WHITEPAPER &amp; ROADMAP · VERSION 1.1 · 30 NOVEMBER 2026<br/>Solana Mainnet Beta · Official updates: X @DigoAicoin', styles['DSub'])]
-sections = [
-('1. Executive summary', 'DIGO is a community-led digital asset and a broader technology-building initiative on Solana. The token is one part of the ecosystem, not the whole project. Our purpose is to keep learning, building, testing and releasing useful products. We want to remain active in technology and create applications that address real needs. This document describes intentions and targets, not guaranteed outcomes.'),
-('2. Vision and mission', 'We are building toward an evolving ecosystem across artificial intelligence, digital services, interactive entertainment and accessible financial technology. We aim to turn promising ideas into practical applications, communicate progress honestly, and distinguish live products from prototypes and plans. We are at the beginning; our ambition is to demonstrate the strength of the DIGO software team through consistent delivery.'),
-('3. Product and technology directions', '<b>DIGO digital-asset exchange (proposed):</b> A possible exchange experience focused on clear market information and understandable user journeys. Any launch depends on technical readiness, applicable law, licensing, security reviews and suitable partners.<br/><br/><b>Anpardaz Super App (planned):</b> A unified digital-services environment combining useful services, productivity tools, accounts and intelligent workflows.<br/><br/><b>AI systems and agents:</b> AI assistants, task-oriented agents, workflow automation and applied AI for learning, creating, organising and helping people and organisations work more effectively.<br/><br/><b>DIGO Play:</b> More levels, game modes, seasonal challenges, community missions and transparent reward mechanics.<br/><br/><b>Developer and creator tools:</b> APIs, automation utilities and tools that help builders turn ideas into working products.<br/><br/><b>Digital public-good and business tools:</b> We intend to explore practical solutions for people, companies and communities, including smart payments, digital identity, education technology and accessible service platforms. These are research directions, not promises that every concept will launch.'),
-('4. Community, airdrop and game points', '<b>Telegram airdrop availability:</b> The campaign is planned to be available from <b>30 November 2026 through 30 May 2027</b>. Access is through the official Telegram campaign link on the website. Availability does not guarantee eligibility or a reward. Campaign rules, anti-abuse checks, limits and applicable restrictions apply.<br/><br/><b>Game points:</b> The current target is <b>July 2027</b> to evaluate and potentially convert eligible DIGO game points into usable DIGO tokens. Points are not tokens today, are not transferable token balances and do not guarantee an allocation. Any conversion depends on final public rules, eligibility, anti-cheat checks, technical readiness, token availability and applicable requirements. The methodology will be published before implementation.'),
-('5. Supply, token burns and community trust', 'The initial token supply is <b>100,000,000,000 DIGO</b> with 8 decimals. The project recognises that this is a substantial supply. A token-burn programme is part of our intended long-term supply-management direction. Any burn must be verifiable on-chain and publicly announced; the amount, schedule and conditions will be disclosed only after formal approval. A planned burn must never be confused with a completed burn. The mint authority has not been revoked; therefore the supply must not be described as permanently fixed.<br/><br/>Every person who chooses to hold DIGO becomes part of the wider project community. We value that trust and intend to earn it through disciplined work, transparent communication and useful products. We cannot promise financial returns, but we can commit to treating the community with respect and sharing material progress honestly.'),
-('6. Listings and discoverability', 'Starting <b>30 April 2027</b>, the project plans to begin applications and outreach for market-data platforms such as CoinGecko, additional wallet visibility and potential exchange opportunities. These are application and outreach targets only. Each third party independently decides whether to review, accept, integrate or list an asset. No approval, listing, liquidity or trading volume is guaranteed.'),
-('7. Roadmap', '<b>30 November 2026:</b> Publish project direction, maintain the website, support the Android game and open the Telegram campaign subject to its rules.<br/><br/><b>30 November 2026 – 30 May 2027:</b> Airdrop availability window; improve game and community experiences; research AI and digital-service products.<br/><br/><b>From 30 April 2027:</b> Begin CoinGecko applications/outreach, wallet visibility requests and exchange listing outreach where appropriate.<br/><br/><b>July 2027 (planned):</b> Target evaluation and possible conversion of eligible game points under rules published in advance.<br/><br/><b>2027 and beyond:</b> Continue developing AI systems, Anpardaz Super App capabilities, digital-asset tools, games, developer utilities and new technology experiments. Dates are targets and may change.'),
-('8. Communications and transparency', 'Important announcements, product releases, campaign rule changes and material roadmap updates will be published through the official X account <b>@DigoAicoin</b>. Telegram is used for community participation and campaign access. We will distinguish live features, prototypes, applications submitted and future plans. Beware of impersonators and never share wallet seed phrases or private keys.'),
-('9. Important notice', 'This document is informational as of 30 November 2026. It is not investment, financial, legal, tax or trading advice, nor an offer or solicitation to buy or sell any asset. Digital assets are volatile and may result in partial or total loss. No profit, token value, liquidity, exchange listing, wallet integration, airdrop reward, burn amount or future product is guaranteed. Roadmap items may be delayed, changed or cancelled. Participation and any points conversion are subject to separate final terms and applicable laws.')
+styles.add(ParagraphStyle(name="DIGOtitle", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=26, leading=31, textColor=colors.HexColor("#17231a"), spaceAfter=8))
+styles.add(ParagraphStyle(name="DIGOsub", parent=styles["Normal"], fontSize=9, leading=14, textColor=colors.HexColor("#647064"), spaceAfter=17))
+styles.add(ParagraphStyle(name="DIGOhead", parent=styles["Heading2"], fontSize=14, leading=18, textColor=colors.HexColor("#243b2b"), spaceBefore=13, spaceAfter=6))
+styles.add(ParagraphStyle(name="DIGObody", parent=styles["BodyText"], fontSize=9.2, leading=14, spaceAfter=7))
+story = [Paragraph("DIGO", styles["DIGOtitle"]), Paragraph("PROJECT WHITEPAPER &amp; ROADMAP · VERSION 1.1 · 30 NOVEMBER 2026<br/>Solana Mainnet Beta · Official updates: X @DigoAicoin", styles["DIGOsub"])]
+chapters = [
+("1. Executive summary", "DIGO is a community-led digital asset and a broader technology-building initiative on Solana. The token is one part of the ecosystem, not the whole project. Our purpose is to keep learning, building, testing and releasing useful products. This document describes intentions and targets, not guaranteed outcomes."),
+("2. Vision and mission", "We are building toward an evolving ecosystem across artificial intelligence, digital services, interactive entertainment and accessible technology. We aim to turn promising ideas into practical applications, communicate progress honestly, and distinguish live products from prototypes and plans. We are at the beginning; our ambition is to demonstrate the capability of the DIGO software team through consistent delivery."),
+("3. Product and technology directions", "<b>DIGO Digital Asset Exchange (proposed):</b> A possible exchange experience focused on clear market information and understandable user journeys. Any launch depends on applicable law, licensing, security reviews, technical readiness and suitable partners.<br/><br/><b>Anpardaz Super App (planned):</b> A unified digital-services environment combining useful services, productivity tools and intelligent workflows.<br/><br/><b>AI systems and agents:</b> AI assistants, task-oriented agents and workflow automation for learning, creating, organising and helping people and organisations work more effectively.<br/><br/><b>DIGO Play:</b> More levels, game modes, seasonal challenges and community missions, with transparent reward mechanics.<br/><br/><b>Developer and creator tools:</b> APIs, automation utilities and tools that help builders turn ideas into working products.<br/><br/><b>Digital solutions:</b> We intend to explore education technology, smart service platforms, payment experiences and tools for businesses and communities. These are research directions, not promises that every concept will launch."),
+("4. Community and airdrop", "<b>Telegram airdrop availability:</b> The campaign is planned to be available from <b>30 November 2026 through 30 May 2027</b>. Availability does not guarantee eligibility or a reward. Campaign rules, anti-abuse checks, limits and applicable restrictions apply."),
+("5. Game points", "The current target is <b>July 2027</b> to evaluate and potentially convert eligible DIGO game points into usable DIGO tokens. Points are not tokens today, are not transferable token balances and do not guarantee an allocation. Any conversion depends on final public rules, eligibility, anti-cheat checks, technical readiness, token availability and applicable requirements. The methodology will be published before implementation."),
+("6. Supply, burns and community trust", "The initial token supply is <b>100,000,000,000 DIGO</b> with 8 decimals. A token-burn programme is part of our intended long-term supply-management direction. Any burn must be verifiable on-chain and publicly announced; the amount, schedule and conditions will be disclosed only after formal approval. A planned burn must never be confused with a completed burn. The mint authority has not been revoked; therefore the supply must not be described as permanently fixed.<br/><br/>Every person who chooses to hold DIGO becomes part of the wider project community. We value that trust and intend to earn it through disciplined work, transparent communication and useful products. We cannot promise financial returns, but we can commit to treating the community with respect and sharing material progress honestly."),
+("7. Listings and discoverability", "Starting <b>30 April 2027</b>, the project plans to begin applications and outreach for market-data platforms such as CoinGecko, additional wallet visibility and potential exchange opportunities. These are application and outreach targets only. Each third party independently decides whether to review, accept, integrate or list an asset. No approval, listing, liquidity or trading volume is guaranteed."),
+("8. Roadmap", "<b>30 November 2026:</b> Publish project direction and maintain the website, Android game and community campaign.<br/><br/><b>30 November 2026 – 30 May 2027:</b> Airdrop availability window; improve game and community experiences; research AI and digital-service products.<br/><br/><b>From 30 April 2027:</b> Begin CoinGecko applications/outreach, wallet visibility requests and exchange listing outreach where appropriate.<br/><br/><b>July 2027 (planned target):</b> Evaluate possible conversion of eligible game points under rules published in advance.<br/><br/><b>2027 and beyond:</b> Continue developing AI systems, Anpardaz Super App capabilities, digital-asset tools, games, developer utilities and new technology experiments. Dates are targets and may change."),
+("9. Communications and transparency", "Important announcements, product releases, campaign rule changes and material roadmap updates will be published through the official X account <b>@DigoAicoin</b>. We will distinguish live features, prototypes, applications submitted and future plans. Beware of impersonators and never share wallet seed phrases or private keys."),
+("10. Important notice", "This document is informational as of 30 November 2026. It is not investment, financial, legal, tax or trading advice, nor an offer or solicitation to buy or sell any asset. Digital assets are volatile and may result in partial or total loss. No profit, token value, liquidity, exchange listing, wallet integration, airdrop reward, burn amount or future product is guaranteed. Roadmap items may be delayed, changed or cancelled. Participation and any points conversion are subject to separate final terms and applicable laws.")
 ]
-for title, body in sections:
-    story += [Paragraph(escape(title), styles['H']), Paragraph(body, styles['P'])]
-story += [Spacer(1,8), Paragraph('<b>DIGO — Build useful things. Keep moving. Stay transparent.</b>', styles['P'])]
+for title, body in chapters:
+    story.extend([Paragraph(escape(title), styles["DIGOhead"]), Paragraph(body, styles["DIGObody"])])
+story.extend([Spacer(1, 8), Paragraph("<b>DIGO — Build useful things. Keep moving. Stay transparent.</b>", styles["DIGObody"])])
 def footer(canvas, doc):
     canvas.saveState()
-    canvas.setFont('Helvetica', 8)
-    canvas.setFillColor(colors.HexColor('#7b857b'))
-    canvas.drawString(20*mm, 10*mm, 'DIGO Project Whitepaper · Version 1.1')
-    canvas.drawRightString(A4[0]-20*mm, 10*mm, f'Page {doc.page}')
+    canvas.setFont("Helvetica", 8)
+    canvas.setFillColor(colors.HexColor("#7b857b"))
+    canvas.drawString(19*mm, 9*mm, "DIGO Project Whitepaper · Version 1.1")
+    canvas.drawRightString(A4[0]-19*mm, 9*mm, f"Page {doc.page}")
     canvas.restoreState()
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
-print('DIGO website vision patch and PDF whitepaper generated.')
+print("DIGO Vision section inserted and Whitepaper v1.1 generated.")
