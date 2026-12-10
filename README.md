@@ -4,7 +4,7 @@
 
 ## Official community links
 
-- Website: https://digoisaworld.github.io/digo-token/
+- Website: https://digoisaworld.github.io/digo-website/
 - GitHub: https://github.com/digoisaworld
 - Token repository: https://github.com/Digoisaworld/digo-token
 - X: https://x.com/Digoaicoin
@@ -12,7 +12,7 @@
 
 ## Project overview
 
-DIGO is a community-oriented token on **Solana Mainnet Beta**. The project is focused on community growth, transparent token information, and a planned free-claim experience. The website is intended to let visitors learn about DIGO, connect a Solana wallet such as Phantom, and—once the on-chain claim and swap integrations are implemented and audited—claim or swap tokens through wallet-signed transactions.
+DIGO is a community-oriented token on **Solana Mainnet Beta**. The project is focused on community growth, transparent token information, and a planned free-claim experience. The website lets visitors review DIGO information, connect a Solana wallet such as Phantom, and use a Jupiter Swap API v2 SOL-to-DIGO flow when Jupiter returns an executable route. A wallet connection is not a purchase, and the separate on-chain airdrop/claim mechanism is not represented as a live website feature.
 
 **Important:** A wallet connection is not a purchase, and connecting Phantom does not itself buy tokens. Any transaction must be reviewed and explicitly approved in the wallet.
 
@@ -27,7 +27,7 @@ DIGO is a community-oriented token on **Solana Mainnet Beta**. The project is fo
 | Decimals | 8 |
 | Freeze authority | None |
 | Mint authority | Active — `HK7Fh86hwAQwjqmLrm8L1JLVS57Eo7jD2FfzaHdhmZbQ` |
-| Token metadata | [On-chain metadata JSON](https://raw.githubusercontent.com/ehsanatashzaban5-hub/digo-token/main/metadata/token.json) |
+| Token metadata | [On-chain metadata JSON](https://raw.githubusercontent.com/Digoisaworld/digo-token/main/metadata/token.json) |
 
 ### Supply and authority disclosure
 
@@ -51,7 +51,7 @@ DIGO should use a non-custodial model. The wallet remains under the user's contr
 
 ### Buying and swapping DIGO
 
-A user can buy DIGO from the website only if the site integrates a live Solana swap route/provider (for example, Jupiter) or links to a supported external market (for example, Raydium). Phantom is the wallet/signing interface; it is **not** the exchange or liquidity provider. A wallet connection alone cannot execute a purchase.
+The website integrates Jupiter Swap API v2 for live SOL-to-DIGO order quotes and managed execution. A quote may be indicative only, and a swap is executable only when Jupiter returns a transaction and request ID for a supported route. Phantom is the wallet/signing interface; it is **not** the exchange or liquidity provider. A wallet connection alone cannot execute a purchase.
 
 Before enabling an in-site swap, the project must verify:
 - a real, active DIGO liquidity pool and supported route;
@@ -76,13 +76,13 @@ Never expose private keys, seed phrases, RPC credentials with privileged access,
 
 ## Repository
 
-- Website source repository: [ehsanatashzaban5-hub/digo-website](https://github.com/ehsanatashzaban5-hub/digo-website)
+- Website source repository: [Digoisaworld/digo-website](https://github.com/ehsanatashzaban5-hub/digo-website)
 - Token metadata repository: [Digoisaworld/digo-token](https://github.com/Digoisaworld/digo-token)
 - Network: Solana Mainnet Beta
 
 ## Local development
 
-The website source is currently provided in the repository as `digo-site-source.zip`. Extract it before running the app:
+The latest website source archive is `digo-website-updated-source.zip`. The GitHub Actions workflow extracts this archive, applies the maintained wallet/swap and vision/whitepaper patches, and then builds the production site. For local work, extract the archive before running the app:
 
 ```bash
 unzip digo-site-source.zip -d extracted
