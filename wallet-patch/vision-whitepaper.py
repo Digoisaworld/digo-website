@@ -73,23 +73,23 @@ if 'id="exchange-network"' not in s:
     launch = """        <section className="container section exchange-network-section" id="exchange-network" aria-labelledby="exchange-network-title">
           <div className="launch-kicker">THE NEXT CHAPTER OF DIGO · COMING SOON</div>
           <div className="launch-heading"><div><SectionLabel index="06">What we are building next</SectionLabel><h2 className="section-title" id="exchange-network-title">DIGO Exchange &amp;<br /><span>DIGO Network</span></h2></div><span className="launch-status">IN DEVELOPMENT ROADMAP</span></div>
-          <p className="section-intro launch-intro">صرافی و شبکه اختصاصی بلاکچین DIGO در راه‌اند. دو مسیر توسعه بلندمدت برای گسترش زیرساخت و محصولات اکوسیستم DIGO. تاریخ‌ها اهداف برنامه‌ریزی هستند و به آمادگی فنی، امنیتی، حقوقی و عملیاتی وابسته‌اند.</p>
+          <p dir="rtl" className="section-intro launch-intro">صرافی و شبکه اختصاصی بلاکچین DIGO در راه‌اند. دو مسیر توسعه بلندمدت برای گسترش زیرساخت و محصولات اکوسیستم DIGO. تاریخ‌ها اهداف برنامه‌ریزی هستند و به آمادگی فنی، امنیتی، حقوقی و عملیاتی وابسته‌اند.</p>
           <div className="launch-grid">
-            <article className="launch-card"><span className="launch-eyebrow">01 · PLANNED PRODUCT</span><h3>صرافی DIGO در حال راه‌اندازی</h3><p className="launch-english">DIGO Exchange — Coming Soon</p>
-              <p>توسعه صرافی اختصاصی DIGO با تمرکز بر تجربه کاربری شفاف، ابزارهای معاملاتی قابل فهم و امنیت. عرضه عمومی پس از تکمیل الزامات حقوقی، امنیتی، فنی و عملیاتی دنبال خواهد شد.</p>
+            <article className="launch-card"><span className="launch-eyebrow">01 · PLANNED PRODUCT</span><h3 dir="rtl">صرافی DIGO در حال راه‌اندازی</h3><p className="launch-english">DIGO Exchange — Coming Soon</p>
+              <p dir="rtl">توسعه صرافی اختصاصی DIGO با تمرکز بر تجربه کاربری شفاف، ابزارهای معاملاتی قابل فهم و امنیت. عرضه عمومی پس از تکمیل الزامات حقوقی، امنیتی، فنی و عملیاتی دنبال خواهد شد.</p>
               <div className="launch-date"><span>هدف برنامه‌ریزی‌شده راه‌اندازی</span><strong>آوریل ۲۰۲۷</strong><small>حدود چهار ماه پس از این به‌روزرسانی</small></div>
               <div className="demo-downloads" id="exchange-demo"><span className="demo-label">نسخه نمایشی اپلیکیشن صرافی</span><div className="demo-buttons">
                 <button className="button button-lime" type="button" disabled aria-disabled="true">دانلود نسخه Android · به‌زودی</button>
                 <button className="button button-outline" type="button" disabled aria-disabled="true">نسخه iPhone / iOS · به‌زودی</button>
               </div><small>فایل‌های رسمی پس از آماده‌سازی و بررسی امنیتی در همین بخش قرار می‌گیرند.</small></div>
             </article>
-            <article className="launch-card"><span className="launch-eyebrow">02 · LONG-TERM INFRASTRUCTURE</span><h3>شبکه Digo</h3><p className="launch-english">DIGO Network — Coming Soon</p>
-              <p>برنامه توسعه زیرساخت بلاکچین اختصاصی DIGO برای پشتیبانی از محصولات، ابزارهای توسعه‌دهندگان و خدمات دیجیتال اکوسیستم. معماری، مدل اجماع، اقتصاد شبکه و الزامات امنیتی پیش از عرضه طراحی و ارزیابی خواهند شد.</p>
+            <article className="launch-card"><span className="launch-eyebrow">02 · LONG-TERM INFRASTRUCTURE</span><h3 dir="rtl">شبکه Digo</h3><p className="launch-english">DIGO Network — Coming Soon</p>
+              <p dir="rtl">برنامه توسعه زیرساخت بلاکچین اختصاصی DIGO برای پشتیبانی از محصولات، ابزارهای توسعه‌دهندگان و خدمات دیجیتال اکوسیستم. معماری، مدل اجماع، اقتصاد شبکه و الزامات امنیتی پیش از عرضه طراحی و ارزیابی خواهند شد.</p>
               <div className="launch-date"><span>هدف برنامه‌ریزی‌شده</span><strong>سه‌ماهه چهارم ۲۰۲۷</strong><small>هدف اولیه: تا پایان سال ۲۰۲۷</small></div>
               <div className="network-points"><span>معماری و طراحی پروتکل</span><span>ابزارهای توسعه‌دهندگان</span><span>ارزیابی امنیت و آمادگی شبکه</span></div>
             </article>
           </div>
-          <p className="launch-disclaimer">وضعیت هر دو محصول «برنامه‌ریزی‌شده» است؛ این صفحه به معنی فعال بودن صرافی یا راه‌اندازی شبکه اختصاصی نیست. زمان‌بندی‌ها ممکن است با توجه به بررسی‌های فنی، امنیتی، حقوقی و منابع پروژه تغییر کنند. هیچ فهرست‌شدن یا بازده مالی تضمین نمی‌شود.</p>
+          <p dir="rtl" className="launch-disclaimer">وضعیت هر دو محصول «برنامه‌ریزی‌شده» است؛ این صفحه به معنی فعال بودن صرافی یا راه‌اندازی شبکه اختصاصی نیست. زمان‌بندی‌ها ممکن است با توجه به بررسی‌های فنی، امنیتی، حقوقی و منابع پروژه تغییر کنند. هیچ فهرست‌شدن یا بازده مالی تضمین نمی‌شود.</p>
         </section>
 
 """
@@ -97,6 +97,31 @@ if 'id="exchange-network"' not in s:
     s = s.replace("    ['Vision', '#vision'],", "    ['Vision', '#vision'],\n    ['Exchange & Network', '#exchange-network'],", 1)
     s = s.replace('<a href="#vision">Vision</a><a href="#roadmap">Roadmap</a>', '<a href="#vision">Vision</a><a href="#exchange-network">Exchange &amp; Network</a><a href="#roadmap">Roadmap</a>', 1)
     app.write_text(s, encoding="utf-8")
+
+# Keep the existing roadmap cards consistent with the new milestone section.
+roadmap_file = root / "src/data/token.ts"
+roadmap_text = roadmap_file.read_text(encoding="utf-8")
+if "DIGO Exchange launch target" not in roadmap_text:
+    roadmap_marker = "] as const"
+    roadmap_pos = roadmap_text.find(roadmap_marker, roadmap_text.find("export const roadmap"))
+    if roadmap_pos < 0:
+        raise SystemExit("Roadmap data terminator not found; refusing to alter token data.")
+    milestones = """  ,
+  {
+    phase: '04',
+    title: 'DIGO Exchange launch target',
+    text: 'April 2027 is the planned target for a DIGO exchange product. Launch depends on legal, security, technical and operational readiness; this is not a guarantee.',
+    state: 'planned',
+  },
+  {
+    phase: '05',
+    title: 'DIGO Network target',
+    text: 'Target by 31 December 2027 for an initial proprietary DIGO blockchain network, subject to protocol design, testing, independent security assessment and readiness.',
+    state: 'planned',
+  },
+"""
+    roadmap_text = roadmap_text[:roadmap_pos] + milestones + roadmap_text[roadmap_pos:]
+    roadmap_file.write_text(roadmap_text, encoding="utf-8")
 
 css_text = css.read_text(encoding="utf-8")
 if ".exchange-network-section{" not in css_text:
