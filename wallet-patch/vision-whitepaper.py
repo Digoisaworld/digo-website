@@ -94,7 +94,7 @@ if 'id="exchange-network"' not in s:
 
 """
     s = s[:pos] + launch + s[pos:]
-    s = s.replace("    ['Vision', '#vision'],", "    ['Vision', '#vision'],\\n    ['Exchange & Network', '#exchange-network'],", 1)
+    s = s.replace("    ['Vision', '#vision'],", "    ['Vision', '#vision'],\n    ['Exchange & Network', '#exchange-network'],", 1)
     s = s.replace('<a href="#vision">Vision</a><a href="#roadmap">Roadmap</a>', '<a href="#vision">Vision</a><a href="#exchange-network">Exchange &amp; Network</a><a href="#roadmap">Roadmap</a>', 1)
     app.write_text(s, encoding="utf-8")
 
