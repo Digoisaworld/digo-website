@@ -106,8 +106,8 @@ if "DIGO Exchange launch target" not in roadmap_text:
     roadmap_pos = roadmap_text.find(roadmap_marker, roadmap_text.find("export const roadmap"))
     if roadmap_pos < 0:
         raise SystemExit("Roadmap data terminator not found; refusing to alter token data.")
-    milestones = """  ,
-  {
+    milestones = """  {
+
     phase: '04',
     title: 'DIGO Exchange launch target',
     text: 'April 2027 is the planned target for a DIGO exchange product. Launch depends on legal, security, technical and operational readiness; this is not a guarantee.',
